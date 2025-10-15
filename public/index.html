@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Message Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-discord"></i> Discord Message Scheduler</h1>
+            <p>Schedule and send recurring Discord messages with images</p>
+        </header>
+
+        <div class="status-panel">
+            <div class="status-item">
+                <span class="status-label">Authentication:</span>
+                <span id="auth-status" class="status-value">❌ Not Connected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Channel:</span>
+                <span id="channel-status" class="status-value">❌ Not Set</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Message:</span>
+                <span id="message-status" class="status-value">❌ Not Set</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Images:</span>
+                <span id="images-status" class="status-value">❌ None</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Timer:</span>
+                <span id="timer-status" class="status-value">❌ Not Set</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Scheduler:</span>
+                <span id="scheduler-status" class="status-value">🔴 Stopped</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <h2><i class="fas fa-key"></i> Discord Account Authentication</h2>
+                <div class="input-group">
+                    <input type="password" id="token-input" placeholder="Enter your Discord Account Token">
+                    <button id="auth-btn" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Authenticate
+                    </button>
+                </div>
+                <div class="help-text">
+                    <i class="fas fa-info-circle"></i>
+                    Get your token from Discord Developer Tools → Network → Copy authorization header
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-hashtag"></i> Channel Selection</h2>
+                <div class="input-group">
+                    <input type="text" id="channel-input" placeholder="Enter Channel ID">
+                    <button id="channel-btn" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Set Channel
+                    </button>
+                </div>
+                <div class="help-text">
+                    <i class="fas fa-info-circle"></i>
+                    Right-click channel → Copy ID (Developer Mode must be enabled)
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-comment"></i> Message Content</h2>
+                <div class="input-group">
+                    <textarea id="message-input" placeholder="Enter your message content..."></textarea>
+                </div>
+                <button id="message-btn" class="btn btn-secondary">
+                    <i class="fas fa-save"></i> Save Message
+                </button>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-images"></i> Image Attachments</h2>
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click to upload images or drag & drop</p>
+                    <input type="file" id="file-input" multiple accept="image/*" style="display: none;">
+                </div>
+                <div id="image-preview" class="image-preview"></div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-clock"></i> Timer Settings</h2>
+                <div class="input-group">
+                    <input type="number" id="timer-input" placeholder="Timer in seconds" min="1">
+                    <button id="timer-btn" class="btn btn-primary">
+                        <i class="fas fa-clock"></i> Set Timer
+                    </button>
+                </div>
+                <div class="timer-examples">
+                    <span class="example">Examples:</span>
+                    <span class="example">60 = 1 minute</span>
+                    <span class="example">3600 = 1 hour</span>
+                    <span class="example">86400 = 1 day</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-play"></i> Controls</h2>
+                <div class="control-buttons">
+                    <button id="test-btn" class="btn btn-info">
+                        <i class="fas fa-paper-plane"></i> Send Test Message
+                    </button>
+                    <button id="start-btn" class="btn btn-success">
+                        <i class="fas fa-play"></i> Start Scheduler
+                    </button>
+                    <button id="stop-btn" class="btn btn-danger">
+                        <i class="fas fa-stop"></i> Stop Scheduler
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="logs-panel">
+            <h2><i class="fas fa-terminal"></i> Activity Logs</h2>
+            <div id="logs" class="logs"></div>
+            <button id="clear-logs" class="btn btn-secondary btn-small">
+                <i class="fas fa-trash"></i> Clear Logs
+            </button>
+        </div>
+
+        <div class="instructions-panel">
+            <h2><i class="fas fa-question-circle"></i> How to Get Your Discord Token</h2>
+            <div class="instructions">
+                <div class="instruction-step">
+                    <h3>1. Open Discord in Browser</h3>
+                    <p>Go to <a href="https://discord.com/app" target="_blank">discord.com/app</a> and log in to your account</p>
+                </div>
+                <div class="instruction-step">
+                    <h3>2. Open Developer Tools</h3>
+                    <p>Press <strong>F12</strong> or right-click → "Inspect" to open Developer Tools</p>
+                </div>
+                <div class="instruction-step">
+                    <h3>3. Go to Network Tab</h3>
+                    <p>Click on the "Network" tab in Developer Tools</p>
+                </div>
+                <div class="instruction-step">
+                    <h3>4. Send a Message</h3>
+                    <p>Send any message in any Discord channel to generate network requests</p>
+                </div>
+                <div class="instruction-step">
+                    <h3>5. Find the Request</h3>
+                    <p>Look for a request to <code>discord.com/api</code> in the Network tab</p>
+                </div>
+                <div class="instruction-step">
+                    <h3>6. Copy Authorization Header</h3>
+                    <p>Click on the request → Headers → Find "authorization" → Copy the value (that's your token!)</p>
+                </div>
+                <div class="instruction-step">
+                    <h3>⚠️ Important Security Note</h3>
+                    <p><strong>Never share your token with anyone!</strong> It gives full access to your Discord account.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
